@@ -1,0 +1,61 @@
+/* https://pin.it/2LmrLz1TH
+Color-Pallet:
+yellow:     #dec127 !
+red:        #c12123 !
+brown:      #7a4c2a !
+dark-brown: #372420 !
+beige:      #E6D8C3
+cremewhite: #F6F1E7
+green:      #1E3F2B
+touqise:    #1F5A63
+*/
+
+body{
+    font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    background-color: #372420;
+    overflow: hidden;
+    height: 100%;
+}
+
+header {
+    text-align: center;
+    color: #dec127;
+}
+
+main{
+    display: grid;
+    grid-template-rows: repeat(6, auto);
+    grid-auto-flow: column;
+    gap: 15px;
+    padding: 0 3em;
+}
+
+main div {
+    padding: 0.5em;
+    font-size: 2em;
+    text-align: center;
+    color: #c12123;
+}
+
+main .category {
+    color: #FFF;
+}
+
+main .question{
+    background-color: #F6F1E7;
+    border-Radius: 10px;
+}
+
+#showAll {
+    width: 80%;
+    background-color: #F6F1E7;
+    padding: 0.5em;
+    margin: 1.5em auto;
+    text-align: center;
+    border-radius: 20px;
+
+}
+
+main .hide {
+    visibility: hidden;
+}
