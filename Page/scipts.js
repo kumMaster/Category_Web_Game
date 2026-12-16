@@ -1,23 +1,53 @@
 const main = document.querySelector('main');
 const showAllBut = document.getElementById('showAll');
-let allQuestions = [];
+const hideAllBut = document.getElementById('hideAll');
+const teamsOutPut = document.getElementById('teams');
+let allQuestions =[];
+let everyTeam = [];
+
+class Team
+{
+    constructor (Name)
+    {
+        this.Name = Name;
+        this.Points = 0;
+        this.Text = this.Name + ": " + this.Points;
+        this.Field = this.CreateTeamField();
+    }
+
+    ChangePoints (p)
+    {
+        this.Points = this.Points + p;
+    }
+
+    CreateTeamField ()
+    {
+        let field = document.createElement('div');
+        field.id = this.Name;
+        field.textContent = this.Text;
+        teamsOutPut.append(field);
+        return field;
+    }
+}
 
 class Question
 {
-    constructor (ident, hidden, open)
+    constructor (Ident, Hidden, Open)
     {
-        this.Ident = ident;
-        this.Hidden = hidden;
-        this.Open = open;
-        this.Field = this.CreateQuestionField()
+        this.Ident = Ident;
+        this.Hidden = Hidden;
+        this.Open = Open;
+        this.Field = this.CreateQuestionField();
     }
 
     CreateQuestionField()
     {
-        let field = document.createElement('div');
-        field.classList.add("question")
+        let field = document.createElement('button');
+        field.classList.add("question");
+        field.id = this.Ident;
         field.textContent = this.Hidden;
         main.append(field);
+        field.addEventListener("click", () => showQuestion(this.Ident));
         return field;
     }
 }
@@ -30,34 +60,74 @@ class Category
         this.ShortName = shortName;
         this.Field = this.CreateCategoryField();
         this.Questions = [
-            new Question(shortName+"1" ,100 ,q1),
-            new Question(shortName+"2" ,200 ,q2),
-            new Question(shortName+"3" ,300 ,q3),
-            new Question(shortName+"4" ,400 ,q4),
-            new Question(shortName+"5" ,500 ,q5)
+            new Question(shortName+"1" ,q1[1] ,q1[0]),
+            new Question(shortName+"2" ,q2[1] ,q2[0]),
+            new Question(shortName+"3" ,q3[1] ,q3[0]),
+            new Question(shortName+"4" ,q4[1] ,q4[0]),
+            new Question(shortName+"5" ,q5[1] ,q5[0])
         ]
     }
 
     CreateCategoryField()
     {
         let field = document.createElement('div');
-        field.classList.add("category")
+        field.classList.add("category");
         field.textContent = this.Name;
-        main.append(field);     
+        main.append(field);
         return field;
     }
 }
 
 
-let catAndQuestions = [
-    new Category("Allgemeinswisen", "gmnwsn", "Was ist ein Baum?", "Wer ist Jesus?", "Was ist ein Adjektiv?", "Wie lange ist die Mauer von China?", "Frage 5"),
-    new Category("Geografie", "geo", "F1", "F2", "F3", "F4", "F5") ,
-    new Category("Autoamakren", "car" , "Welche Automarke hat 5 Ringe im Logo", "F2", "F3", "F4", "Welche?")
+everyTeam = [
+    new Team("67676767"),
+    new Team("TestTeam5"),
+    new Team("Team2"),
+    new Team("Teams test Probie r3")
 ]
 
-function showQuestions (q)
-{
+let catAndQuestions = [
+    new Category("Allgemeinswisen", "gmnwsn", ["Was ist ein Baum?", 100], ["Wer ist Bob chigerilo?", 200], ["Was ist ein Adjektiv?", 300], ["Wie lange ist die Mauer von China?",400], ["Frage 5", 500]),
+    new Category("Allgemeinswisen", "all", ["Was ist ein Baum?", 100], ["Wer ist Bob chigerilo?", 200], ["Was ist ein Adjektiv?", 300], ["Wie lange ist die Mauer von China?",400], ["Frage 5", 500]),
+    new Category("Allgemeinswisen", "gemein", ["Was ist ein Baum?", 100], ["Wer ist Bob chigerilo?", 200], ["Was ist ein Adjektiv?", 300], ["Wie lange ist die Mauer von China?",400], ["Frage 5", 500]),
+    new Category("Allgemeinswisen", "sdfg", ["Was ist ein Baum?", 100], ["Wer ist Bob chigerilo?", 200], ["Was ist ein Adjektiv?", 300], ["Wie lange ist die Mauer von China?",400], ["Frage 5", 500]),
+ ]
 
+for(const c of catAndQuestions)
+{
+    for(const q of c.Questions)
+    {
+        allQuestions.push(q);
+    }
 }
 
-showAllBut.addEventListener("click", showQuestions())
+function showQuestions ()
+{
+    for(const q of allQuestions)
+    {
+        q.Field.textContent = q.Open;
+    }
+}
+
+function showQuestion (ident)
+{
+    for(const q of allQuestions)
+    {
+        if(q.Ident == ident)
+        {
+            q.Field.textContent = q.Open;
+        }
+    }
+}
+
+function hideQuestions ()
+{
+    for(const q of allQuestions)
+    {
+        q.Field.textContent = q.Hidden;
+    }
+}
+
+document.documentElement.style.setProperty("--cats", catAndQuestions.length);
+hideAllBut.addEventListener("click", hideQuestions);
+showAllBut.addEventListener("click", showQuestions);
