@@ -98,7 +98,12 @@ footer{
     display: block;
 }
 
-#showAll, #hideAll, #showTeams {
+.team {
+    display: flex;
+    justify-content: center;
+}
+
+footer button, span {
     width: 30%;
     background-color: #F6F1E7;
     padding: 0.5em;
