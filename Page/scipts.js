@@ -10,7 +10,6 @@ let allQuestions =[];
 let everyTeam = [];
 let catAndQuestions = [];
 let curTeamId = 0;
-let curQuestionProcess;
 
 class QuestionProcess 
 {
@@ -18,18 +17,21 @@ class QuestionProcess
     {
         this.SelectedQuestion = SelectedQuestion;
         this.TeamOnTurn = everyTeam[curTeamId];
+        this.IsQuestionSelected = false;
     }
 
     Right()
     {
         this.TeamOnTurn.ChangePoints(this.SelectedQuestion.Points);
         NextTeam();
+        curQuestionProcess = null;
     }
 
     Wrong()
     {
         this.TeamOnTurn.ChangePoints(this.SelectedQuestion.MinusPoints);
         NextTeam();
+        curQuestionProcess = null;
     }
 }
 
@@ -111,6 +113,8 @@ class Category
     }
 }
 
+let curQuestionProcess = new QuestionProcess(null);
+
 everyTeam = [
     new Team("Team1"),
     new Team("DieGewinner"),
@@ -121,6 +125,7 @@ curTeamOutput.textContent = everyTeam[curTeamId].Name;
 
 catAndQuestions = [
     new Category("Allgemeinswisen", "gmnwsn", ["Was ist ein Baum?", 100], ["Wer ist Bob chigerilo?", 200], ["Was ist ein Adjektiv?", 300], ["Wie lange ist die Mauer von China?",400], ["Frage 5", 500]),
+    new Category("Allgemeinswisen", "asf", ["Was ist ein Baum?", 100], ["Wer ist Bob chigerilo?", 200], ["Was ist ein Adjektiv?", 300], ["Wie lange ist die Mauer von China?",400], ["Frage 5", 500]),
     new Category("Allgemeinswisen", "all", ["Was ist ein Baum?", 100], ["Wer ist Bob chigerilo?", 200], ["Was ist ein Adjektiv?", 300], ["Wie lange ist die Mauer von China?",400], ["Frage 5", 500]),
     new Category("Allgemeinswisen", "gemein", ["Was ist ein Baum?", 100], ["Wer ist Bob chigerilo?", 200], ["Was ist ein Adjektiv?", 300], ["Wie lange ist die Mauer von China?",400], ["Frage 5", 500]),
     new Category("Allgemeinswisen", "sdfg", ["Was ist ein Baum?", 100], ["Wer ist Bob chigerilo?", 200], ["Was ist ein Adjektiv?", 300], ["Wie lange ist die Mauer von China?",400], ["Frage 5", 500]),
@@ -133,7 +138,6 @@ for(const c of catAndQuestions)
         allQuestions.push(q);
     }
 }
-
 
 function NextTeam()
 {
@@ -154,10 +158,11 @@ function ShowQuestion (ident)
 {
     for(const q of allQuestions)
     {
-        if(q.Ident == ident)
+        if(q.Ident == ident && (curQuestionProcess == null || !curQuestionProcess.IsQuestionSelected ))
         {
             q.Field.textContent = q.Open;
             curQuestionProcess = new QuestionProcess(q);
+            curQuestionProcess.IsQuestionSelected = true;
         }
     }
 }
@@ -173,5 +178,5 @@ function HideQuestions ()
 document.documentElement.style.setProperty("--cats", catAndQuestions.length);
 wrongBut.addEventListener("click", () => curQuestionProcess?.Wrong());
 rightBut.addEventListener("click", () => curQuestionProcess?.Right());
-hideAllBut.addEventListener("click", HideQuestions);
-showAllBut.addEventListener("click", ShowQuestions);
+//hideAllBut.addEventListener("click", HideQuestions);
+//showAllBut.addEventListener("click", ShowQuestions);

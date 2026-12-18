@@ -80,7 +80,11 @@ main .question{
 footer{
     flex: 0 0 auto;
     display: flex;
-    justify-content:space-evenly;
+    justify-content:center;
+    flex-wrap: wrap;
+    gap: 0.9em;
+    padding: 1em;
+    margin-top: 1em;
 }
 
 #teams{
@@ -104,13 +108,20 @@ footer{
 }
 
 footer button, span {
-    width: 30%;
+    width: 40%;
     background-color: #F6F1E7;
     padding: 0.5em;
-    margin: 1.5em 0;
     text-align: center;
     border: 0;
     border-radius: 20px;
+}
+
+#right {
+    color: green;
+}
+
+#wrong {
+    color: red;
 }
 
 main .hide {
