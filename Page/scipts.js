@@ -117,9 +117,9 @@ let curQuestionProcess = new QuestionProcess(null);
 
 everyTeam = [
     new Team("Team1"),
-    new Team("DieGewinner"),
-    new Team("TestTeasm ist das"),
-    new Team("Teams test Probie r3")
+    new Team("4tesTeam"),
+    new Team("DasIstTeam2"),
+    new Team("Team3")
 ]
 curTeamOutput.textContent = everyTeam[curTeamId].Name;
 
