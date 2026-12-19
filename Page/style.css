@@ -34,12 +34,18 @@ header {
 }
 
 main{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
+input{
+    width: 80%;
+    margin: 5px;
+}
 
 main button, main div, input {
     border: 0;
-    font-size: 2em;
     text-align: center;
     color: #c12123;
 }
@@ -63,13 +69,17 @@ footer{
     font-size: 2em;
 }
 
-footer button, span {
-    width: 40%;
+button{
     background-color: #F6F1E7;
     padding: 0.5em;
-    text-align: center;
     border: 0;
     border-radius: 20px;
+    text-align: center;
+    width: 60%;
+}
+
+footer button, span {
+    width: 40%;
 }
 
 .hide {

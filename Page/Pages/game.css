@@ -91,7 +91,7 @@ footer{
     left: 30%;
     background-color: #1E3F2B;
     color: #dec127;
-    font-size: 2em;
+    font-size: 2.5em;
 }
 
 #showTeams:hover ~#teams{
